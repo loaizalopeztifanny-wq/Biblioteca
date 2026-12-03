@@ -14,7 +14,7 @@ public abstract class Persona {
     private String correo;
     private String telefono;
 
-    public Persona(int Id, String nombre, String correo, String telefono) {
+    public Persona(int cedula, String nombre, String correo, String telefono) {
         this.Id = Id;
         this.nombre = nombre;
         this.correo = correo;
