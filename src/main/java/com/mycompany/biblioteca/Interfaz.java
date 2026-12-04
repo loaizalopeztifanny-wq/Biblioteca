@@ -3,11 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.biblioteca;
-
+import Modelos.Pantalla;
 /**
  *
  * @author User
  */
 public class Interfaz {
-    
+   public static void main(String args[]) {
+    java.awt.EventQueue.invokeLater(new Runnable() {
+        public void run() {
+            new Pantalla().setVisible(true);
+        }
+    });
+}
 }

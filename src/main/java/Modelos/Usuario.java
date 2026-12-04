@@ -9,20 +9,21 @@ package Modelos;
  * @author User
  */
 public class Usuario extends Persona{
-    private int codigoUsuario;
+    private String codigoUsuario;
 
-    public Usuario(int codigoUsuario, int cedula, String nombre, String correo, String telefono) {
+    public Usuario(String codigoUsuario, String cedula, String nombre, String correo, String telefono) {
         super(cedula, nombre, correo, telefono);
         this.codigoUsuario = codigoUsuario;
     }
 
-    public int getCodigoUsuario() {
+    public String getCodigoUsuario() {
         return codigoUsuario;
     }
 
-    public void setCodigoUsuario(int codigoUsuario) {
+    public void setCodigoUsuario(String codigoUsuario) {
         this.codigoUsuario = codigoUsuario;
     }
-    
+
+  
     
 }

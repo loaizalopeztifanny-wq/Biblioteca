@@ -9,24 +9,24 @@ package Modelos;
  * @author User
  */
 public abstract class Persona {
-    private int Id;
+    private String cedula;
     private String nombre;
     private String correo;
     private String telefono;
 
-    public Persona(int cedula, String nombre, String correo, String telefono) {
-        this.Id = Id;
+    public Persona(String cedula, String nombre, String correo, String telefono) {
+        this.cedula= cedula;
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
     }
 
-    public int getId() {
-        return Id;
+    public String getCedula() {
+        return cedula;
     }
 
-    public void setId(int Id) {
-        this.Id = Id;
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
     }
 
     public String getNombre() {

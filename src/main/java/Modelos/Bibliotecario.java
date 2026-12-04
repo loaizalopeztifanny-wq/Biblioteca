@@ -12,8 +12,8 @@ public class Bibliotecario extends Persona {
     private int codigoBibliotecario;
     
 
-    public Bibliotecario(int codigoBibliotecario, int Id, String nombre, String correo, String telefono) {
-        super(Id, nombre, correo, telefono);
+    public Bibliotecario(int codigoBibliotecario,String cedula, String nombre, String correo, String telefono) {
+        super(cedula, nombre, correo, telefono);
         this.codigoBibliotecario = codigoBibliotecario;
     }
 

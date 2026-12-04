@@ -8,23 +8,23 @@ package Modelos;
  *
  * @author User
  */
-public class Nodo <T>{
-    private int dato ;
+public class Nodo {
+    private Usuario usuario ;
     private Nodo siguiente;
 
-    public Nodo(int dato, Nodo siguiente) {
-        this.dato = dato;
+    public Nodo(Usuario usuario, Nodo siguiente) {
+        this.usuario = usuario;
         this.siguiente = siguiente;
     }
 
-    public int getDato() {
-        return dato;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setDato(int dato) {
-        this.dato = dato;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
-
+    
     public Nodo getSiguiente() {
         return siguiente;
     }

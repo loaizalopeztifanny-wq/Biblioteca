@@ -11,12 +11,22 @@ package Modelos;
 public class Biblioteca {
     private String nombre;
     private String direccion;
+    private Lista listaUsuarios;
 
     public Biblioteca(String nombre, String direccion) {
         this.nombre = nombre;
         this.direccion = direccion;
+        this.listaUsuarios = new Lista();
+    }
+    
+    public Lista getListaUsuarios() {
+        return listaUsuarios;
     }
 
+    public void setListaUsuarios(Lista listaUsuarios) {
+        this.listaUsuarios = listaUsuarios;
+    }
+    
     public String getNombre() {
         return nombre;
     }

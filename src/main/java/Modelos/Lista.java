@@ -8,15 +8,15 @@ package Modelos;
  *
  * @author User
  */
-public class Lista <T> {
+public class Lista{
     private Nodo raiz;
-    private Nodo auxiliar;
+    private Nodo temporal;
 
-    public Lista(Nodo raiz, Nodo auxiliar) {
-        this.raiz = raiz;
-        this.auxiliar = auxiliar;
+    public Lista() {
+        raiz = null;
+        temporal = null;
     }
-
+    
     public Nodo getRaiz() {
         return raiz;
     }
@@ -25,13 +25,24 @@ public class Lista <T> {
         this.raiz = raiz;
     }
 
-    public Nodo getAuxiliar() {
-        return auxiliar;
+    public Nodo getTemporal() {
+        return temporal;
     }
 
-    public void setAuxiliar(Nodo auxiliar) {
-        this.auxiliar = auxiliar;
+    public void setTemporal(Nodo temporal) {
+        this.temporal = temporal;
     }
     
-    
+    public void IngresarElemento(Usuario usuario){
+        if (raiz == null){
+            raiz = new Nodo (usuario,null);
+        }else {
+           temporal = raiz ;
+           while (temporal.getSiguiente()!= null){
+               temporal = temporal.getSiguiente();
+           } 
+        }
+        
+        temporal.setSiguiente(new Nodo(usuario,null));
+    }
 }
