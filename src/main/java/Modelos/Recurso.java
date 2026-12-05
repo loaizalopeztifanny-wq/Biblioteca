@@ -4,11 +4,13 @@
  */
 package Modelos;
 
+import java.io.Serializable;
+
 /**
  *
  * @author User
  */
-public abstract class Recurso{
+public abstract class Recurso implements Serializable{
     private String codigo;
     private String titulo;
     private String autor;
