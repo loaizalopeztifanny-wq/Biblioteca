@@ -4,6 +4,8 @@
  */
 package Modelos;
 
+import Estructuras.Lista;
+
 /**
  *
  * @author User
@@ -17,7 +19,7 @@ public class Biblioteca {
         this.listaUsuarios = new Lista();
     }
     
-    public Lista<Usuario> getListaUsuarios() {
+    public Lista <Usuario> getListaUsuarios() {
         return listaUsuarios;
     }
     

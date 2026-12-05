@@ -2,7 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-package Modelos;
+package Interfaces;
+
+import Modelos.Biblioteca;
 
 /**
  *
@@ -83,6 +85,7 @@ public class GestionUsuarios extends javax.swing.JDialog {
         jButton2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         jButton2.setIconTextGap(0);
         jButton2.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -111,12 +114,18 @@ public class GestionUsuarios extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       RegistrarUsuarios ventana =
-       new RegistrarUsuarios(this, true, biblioteca);
+       RegistrarUsuarios ventana =new RegistrarUsuarios(this, true, biblioteca);
 
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);// TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+       MostrarUsuarios ventana =  new MostrarUsuarios(this, true, biblioteca);
+
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true); // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**0
      * @param args the command line arguments

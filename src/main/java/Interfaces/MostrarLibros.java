@@ -2,23 +2,29 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-package Modelos;
-
+package Interfaces;
+import Modelos.Biblioteca;
 /**
  *
  * @author User
  */
-public class MostrarUsuarios extends javax.swing.JDialog {
+public class MostrarLibros extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MostrarUsuarios.class.getName());
-
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MostrarLibros.class.getName());
+    private Biblioteca biblioteca;
     /**
-     * Creates new form MostrarUsuarios
+     * Creates new form MostrarLibros
      */
-    public MostrarUsuarios(java.awt.Frame parent, boolean modal) {
+    public MostrarLibros(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
     }
+    
+        public MostrarLibros(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
+    super(parent, modal);
+     this.biblioteca = biblioteca;
+    initComponents();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -31,6 +37,7 @@ public class MostrarUsuarios extends javax.swing.JDialog {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -42,24 +49,48 @@ public class MostrarUsuarios extends javax.swing.JDialog {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Codigo", "Cedula", "Nombre", "Correo", "Telefono"
+                "Numero de paginas", "Editorial", "Codigo", "Titulo", "Autor"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
+
+        jButton1.setBackground(new java.awt.Color(255, 204, 255));
+        jButton1.setFont(new java.awt.Font("Sans Serif Collection", 1, 14)); // NOI18N
+        jButton1.setText("Cancelar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 677, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 633, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(219, 219, 219)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 615, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+       java.awt.Window gestion = getOwner();
+       java.awt.Window principal = gestion.getOwner();
+
+       this.dispose();
+       gestion.dispose();
+       principal.setVisible(true); // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -86,7 +117,7 @@ public class MostrarUsuarios extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                MostrarUsuarios dialog = new MostrarUsuarios(new javax.swing.JFrame(), true);
+                MostrarLibros dialog = new MostrarLibros(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -99,6 +130,7 @@ public class MostrarUsuarios extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
