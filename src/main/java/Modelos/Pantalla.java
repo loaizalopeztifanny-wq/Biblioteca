@@ -18,9 +18,16 @@ public class Pantalla extends javax.swing.JFrame {
      */
     public Pantalla() {
         initComponents();
-        this.biblioteca = new Biblioteca();
+        GestorArchivo<Biblioteca> gestor = new GestorArchivo<>("biblioteca.dat");
+        this.biblioteca = gestor.cargar();
+
+        // Si es la primera vez (el cajón está vacío), crea una carpeta nueva
+        if (this.biblioteca == null) {
+            this.biblioteca = new Biblioteca();
+        }
     }
 
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -156,6 +163,7 @@ public class Pantalla extends javax.swing.JFrame {
 
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);// TODO add your handling code here:
+        this.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed

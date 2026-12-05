@@ -4,21 +4,52 @@
  */
 package Modelos;
 
+import java.io.Serializable;
+
 /**
  *
  * @author User
  */
-public class Biblioteca {
+public class Biblioteca implements Serializable{
     private String nombre;
     private String direccion;
     private Lista listaUsuarios;
-
+    private Lista listaRecursos;
+    private Lista listaPrestamos;
+    
     public Biblioteca() {
         this.listaUsuarios = new Lista();
+        this.listaRecursos = new Lista();
+        this.listaPrestamos = new Lista();
     }
     
-    public Lista<Usuario> getListaUsuarios() {
+    public void guardar() {
+        GestorArchivo<Biblioteca> gestor = new GestorArchivo<>("biblioteca.dat");
+        gestor.guardar(this);
+    }
+    public void cargar() {
+        GestorArchivo<Biblioteca> gestor = new GestorArchivo<>("biblioteca.dat");
+        gestor.cargar();
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public Lista getListaUsuarios() {
         return listaUsuarios;
+    }
+
+    public Lista getListaRecursos() {
+        return listaRecursos;
+    }
+
+    public Lista getListaPrestamos() {
+        return listaPrestamos;
     }
     
 }

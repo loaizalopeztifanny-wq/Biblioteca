@@ -12,7 +12,7 @@ public class Libro extends Recurso{
     private String numPaginas;
     private String editorial;
 
-    public Libro(String numPaginas, String editorial, int codigo, String titulo, String autor) {
+    public Libro(String numPaginas, String editorial, String codigo, String titulo, String autor) {
         super(codigo, titulo, autor);
         this.numPaginas = numPaginas;
         this.editorial = editorial;

@@ -190,6 +190,10 @@ public class RegistrarUsuarios extends javax.swing.JDialog {
         
         biblioteca.getListaUsuarios().ingresarElemento(usuario);
         
+        biblioteca.guardar();
+        
+        
+        
         JOptionPane.showMessageDialog(this, "Usuario guardado con éxito.");
       // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed

@@ -12,7 +12,7 @@ public class Revista extends Recurso{
     private String numPublicacion;
     private String Volumen;
 
-    public Revista(String numPublicacion, String Volumen, int codigo, String titulo, String autor) {
+    public Revista(String numPublicacion, String Volumen, String codigo, String titulo, String autor) {
         super(codigo, titulo, autor);
         this.numPublicacion = numPublicacion;
         this.Volumen = Volumen;

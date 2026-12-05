@@ -4,11 +4,13 @@
  */
 package Modelos;
 
+import java.io.Serializable;
+
 /**
  *
  * @author User
  */
-public abstract class Persona {
+public abstract class Persona implements Serializable{
     private String cedula;
     private String nombre;
     private String correo;
