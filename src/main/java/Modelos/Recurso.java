@@ -12,6 +12,8 @@ public abstract class Recurso{
     private String codigo;
     private String titulo;
     private String autor;
+    private boolean disponible;
+    private Prestamo prestamo;
 
     public Recurso(String codigo, String titulo, String autor) {
         this.codigo = codigo;
@@ -41,6 +43,22 @@ public abstract class Recurso{
 
     public void setAutor(String autor) {
         this.autor = autor;
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
+
+    public Prestamo getPrestamo() {
+        return prestamo;
+    }
+
+    public void setPrestamo(Prestamo prestamo) {
+        this.prestamo = prestamo;
     }
 
 }

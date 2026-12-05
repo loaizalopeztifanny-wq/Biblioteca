@@ -14,14 +14,19 @@ public class Prestamo {
     private String fechaLDevolucion;
     private String fechaDevolucion;
     private boolean estadoPrestamo;
+    private Usuario usuario;
+    private Recurso recurso;
 
-    public Prestamo(int codigoPrestamo, String fechaPrestamo, String fechaLDevolucion, String fechaDevolucion, boolean estadoPrestamo) {
+    public Prestamo(int codigoPrestamo, String fechaPrestamo, String fechaLDevolucion, String fechaDevolucion, boolean estadoPrestamo, Usuario usuario, Recurso recurso) {
         this.codigoPrestamo = codigoPrestamo;
         this.fechaPrestamo = fechaPrestamo;
         this.fechaLDevolucion = fechaLDevolucion;
         this.fechaDevolucion = fechaDevolucion;
         this.estadoPrestamo = estadoPrestamo;
+        this.usuario = usuario;
+        this.recurso = recurso;
     }
+
 
     public int getCodigoPrestamo() {
         return codigoPrestamo;
@@ -62,6 +67,23 @@ public class Prestamo {
     public void setEstadoPrestamo(boolean estadoPrestamo) {
         this.estadoPrestamo = estadoPrestamo;
     }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
+    public Recurso getRecurso() {
+        return recurso;
+    }
+
+    public void setRecurso(Recurso recurso) {
+        this.recurso = recurso;
+    }
+    
     
     
 }
