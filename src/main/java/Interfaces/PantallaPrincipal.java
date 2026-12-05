@@ -4,6 +4,7 @@
  */
 package Interfaces;
 
+import Archivos.GestorArchivo;
 import Modelos.Biblioteca;
 
 /**

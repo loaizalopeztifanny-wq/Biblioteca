@@ -20,6 +20,8 @@ public class GestorArchivo<T> {
     public void guardar(T objeto) {
         try (ObjectOutputStream salida = new ObjectOutputStream(new FileOutputStream(nombreArchivo))) {
             salida.writeObject(objeto);
+            System.out.println("218391298 fjdewfdus");
+
         } catch (IOException e) {
             System.out.println("Error al guardar " + nombreArchivo + ": " + e.getMessage());
         }
@@ -32,6 +34,8 @@ public class GestorArchivo<T> {
             return null; // Si es la primera vez que se ejecuta, aún no hay archivo
         }
         try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(nombreArchivo))) {
+            System.out.println("218391298 fjdewfdus");
+
             return (T) entrada.readObject();
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Error al cargar " + nombreArchivo + ": " + e.getMessage());

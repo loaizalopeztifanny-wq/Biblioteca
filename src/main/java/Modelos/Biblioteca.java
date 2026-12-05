@@ -1,39 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package Modelos;
 
-<<<<<<< HEAD
+import Archivos.GestorArchivo;
 import java.io.Serializable;
-=======
 import Estructuras.Lista;
->>>>>>> 309ed4c235d109b439cefc77c957f0b016da9c74
 
-/**
- *
- * @author User
- */
-public class Biblioteca implements Serializable{
+public class Biblioteca implements Serializable {
+
     private String nombre;
     private String direccion;
-    private Lista listaUsuarios;
-    private Lista listaRecursos;
-    private Lista listaPrestamos;
-    
+
+    private Lista<Usuario> listaUsuarios;
+    private Lista<Recurso> listaRecursos;
+    private Lista<Prestamo> listaPrestamos;
+
     public Biblioteca() {
-        this.listaUsuarios = new Lista();
-        this.listaRecursos = new Lista();
-        this.listaPrestamos = new Lista();
+        this.listaUsuarios = new Lista<>();
+        this.listaRecursos = new Lista<>();
+        this.listaPrestamos = new Lista<>();
     }
-    
-<<<<<<< HEAD
+
     public void guardar() {
-        GestorArchivo<Biblioteca> gestor = new GestorArchivo<>("biblioteca.dat");
+        GestorArchivo<Biblioteca> gestor =
+                new GestorArchivo<>("biblioteca.dat");
+
         gestor.guardar(this);
     }
+
     public void cargar() {
-        GestorArchivo<Biblioteca> gestor = new GestorArchivo<>("biblioteca.dat");
+        GestorArchivo<Biblioteca> gestor =
+                new GestorArchivo<>("biblioteca.dat");
+
         gestor.cargar();
     }
 
@@ -45,19 +42,15 @@ public class Biblioteca implements Serializable{
         return direccion;
     }
 
-    public Lista getListaUsuarios() {
-=======
-    public Lista <Usuario> getListaUsuarios() {
->>>>>>> 309ed4c235d109b439cefc77c957f0b016da9c74
+    public Lista<Usuario> getListaUsuarios() {
         return listaUsuarios;
     }
 
-    public Lista getListaRecursos() {
+    public Lista<Recurso> getListaRecursos() {
         return listaRecursos;
     }
 
-    public Lista getListaPrestamos() {
+    public Lista<Prestamo> getListaPrestamos() {
         return listaPrestamos;
     }
-    
 }
