@@ -70,6 +70,7 @@ public class Pantalla extends javax.swing.JFrame {
         jButton3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         jButton3.setIconTextGap(0);
         jButton3.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
@@ -166,6 +167,15 @@ public class Pantalla extends javax.swing.JFrame {
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        this.setVisible(false);
+
+        GestionPrestamos ventana = new GestionPrestamos(this, true, biblioteca);
+
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);// TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
