@@ -190,7 +190,10 @@ public class RegistrarUsuarios extends javax.swing.JDialog {
         
         biblioteca.guardar();
         
-        
+        jTextField1.setText("");
+        jTextField3.setText("");
+        jTextField4.setText("");
+        jTextField5.setText("");
         
         JOptionPane.showMessageDialog(this, "Usuario guardado con éxito.");
       // TODO add your handling code here:

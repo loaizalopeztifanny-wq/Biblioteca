@@ -191,6 +191,12 @@ public class RegistrarRevistas extends javax.swing.JDialog {
         biblioteca.getListaRecursos().ingresarElemento(revista);
         biblioteca.guardar();
         
+         
+        jTextField1.setText("");
+        jTextField3.setText("");
+        jTextField4.setText("");
+        jTextField5.setText("");
+        
         JOptionPane.showMessageDialog(this,"Revista guardada con exito");
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed

@@ -201,7 +201,14 @@ public class RegistrarLibros extends javax.swing.JDialog {
         
         biblioteca.getListaRecursos().ingresarElemento(libro);
         biblioteca.guardar();
+        JOptionPane.showMessageDialog(this, "Libro registrado con exito");
         
+         
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jTextField3.setText("");
+        jTextField4.setText("");
+        jTextField5.setText("");
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 

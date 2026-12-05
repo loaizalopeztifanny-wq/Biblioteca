@@ -3,36 +3,37 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelos;
-
+import java.io.Serializable;
 /**
  *
  * @author User
  */
-public class Prestamo {
-    private int codigoPrestamo;
+public class Prestamo implements Serializable{
+    private String codigoPrestamo;
     private String fechaPrestamo;
-    private String fechaLDevolucion;
     private String fechaDevolucion;
     private boolean estadoPrestamo;
     private Usuario usuario;
     private Recurso recurso;
 
-    public Prestamo(int codigoPrestamo, String fechaPrestamo, String fechaLDevolucion, String fechaDevolucion, boolean estadoPrestamo, Usuario usuario, Recurso recurso) {
+    public Prestamo(String codigoPrestamo, String fechaPrestamo, String fechaDevolucion, boolean estadoPrestamo, Usuario usuario, Recurso recurso) {
         this.codigoPrestamo = codigoPrestamo;
         this.fechaPrestamo = fechaPrestamo;
-        this.fechaLDevolucion = fechaLDevolucion;
         this.fechaDevolucion = fechaDevolucion;
         this.estadoPrestamo = estadoPrestamo;
         this.usuario = usuario;
         this.recurso = recurso;
     }
 
+    public Prestamo(String codigoPrestamo, String codigoUsuario, String fechaPrestamo, String fechaDevolucion) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 
-    public int getCodigoPrestamo() {
+    public String getCodigoPrestamo() {
         return codigoPrestamo;
     }
 
-    public void setCodigoPrestamo(int codigoPrestamo) {
+    public void setCodigoPrestamo(String codigoPrestamo) {
         this.codigoPrestamo = codigoPrestamo;
     }
 
@@ -43,15 +44,7 @@ public class Prestamo {
     public void setFechaPrestamo(String fechaPrestamo) {
         this.fechaPrestamo = fechaPrestamo;
     }
-
-    public String getFechaLDevolucion() {
-        return fechaLDevolucion;
-    }
-
-    public void setFechaLDevolucion(String fechaLDevolucion) {
-        this.fechaLDevolucion = fechaLDevolucion;
-    }
-
+    
     public String getFechaDevolucion() {
         return fechaDevolucion;
     }

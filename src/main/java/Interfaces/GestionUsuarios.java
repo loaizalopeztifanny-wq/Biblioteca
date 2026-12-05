@@ -81,7 +81,7 @@ public class GestionUsuarios extends javax.swing.JDialog {
         jButton2.setBackground(new java.awt.Color(204, 204, 255));
         jButton2.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Modelos/22.png"))); // NOI18N
-        jButton2.setText("Mostrar Usuarios");
+        jButton2.setText("Prestamos Activos");
         jButton2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         jButton2.setIconTextGap(0);
         jButton2.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -121,10 +121,10 @@ public class GestionUsuarios extends javax.swing.JDialog {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-       MostrarUsuarios ventana =  new MostrarUsuarios(this, true, biblioteca);
+       UsuariosHisP ventana =new UsuariosHisP(this, true, biblioteca);
 
         ventana.setLocationRelativeTo(this);
-        ventana.setVisible(true); // TODO add your handling code here:
+        ventana.setVisible(true);// TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**0

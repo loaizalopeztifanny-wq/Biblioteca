@@ -27,12 +27,12 @@ public class Biblioteca implements Serializable {
         gestor.guardar(this);
     }
 
-    public void cargar() {
-        GestorArchivo<Biblioteca> gestor =
-                new GestorArchivo<>("biblioteca.dat");
+    public Biblioteca cargar() {
+    GestorArchivo<Biblioteca> gestor =
+            new GestorArchivo<>("biblioteca.dat");
 
-        gestor.cargar();
-    }
+    return gestor.cargar();
+}
 
     public String getNombre() {
         return nombre;

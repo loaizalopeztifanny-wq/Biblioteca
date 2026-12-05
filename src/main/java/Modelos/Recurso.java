@@ -21,6 +21,7 @@ public abstract class Recurso implements Serializable{
         this.codigo = codigo;
         this.titulo = titulo;
         this.autor = autor;
+        this.disponible = true;
     }
 
     public String getCodigo() {

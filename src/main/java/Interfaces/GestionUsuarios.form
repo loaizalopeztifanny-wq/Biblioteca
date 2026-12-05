@@ -137,7 +137,7 @@
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
           <Image iconType="3" name="/Modelos/22.png"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Mostrar Usuarios"/>
+        <Property name="text" type="java.lang.String" value="Prestamos Activos"/>
         <Property name="horizontalTextPosition" type="int" value="0"/>
         <Property name="iconTextGap" type="int" value="0"/>
         <Property name="verticalTextPosition" type="int" value="3"/>
