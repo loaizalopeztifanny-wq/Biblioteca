@@ -17,6 +17,14 @@ public class Usuario extends Persona{
         this.codigoUsuario = codigoUsuario;
     }
 
+    public String getCodigoUsuario() {
+        return codigoUsuario;
+    }
+
+    public void setCodigoUsuario(String codigoUsuario) {
+        this.codigoUsuario = codigoUsuario;
+    }
+
     public Prestamo[] getPrestamos() {
         return prestamos;
     }
@@ -25,13 +33,7 @@ public class Usuario extends Persona{
         this.prestamos = prestamos;
     }
 
-    public String getCodigoUsuario() {
-        return codigoUsuario;
-    }
-
-    public void setCodigoUsuario(String codigoUsuario) {
-        this.codigoUsuario = codigoUsuario;
-    }
+    
 
   
     

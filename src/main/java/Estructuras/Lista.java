@@ -43,7 +43,9 @@ public class Lista<T> implements Serializable {
             while (temporal.getSiguiente() != null) {
                 temporal = temporal.getSiguiente();
             }
-            temporal.setSiguiente(new Nodo<>(dato, null)); // Ahora sí adentro del else
+            temporal.setSiguiente(new Nodo<>(dato, null));
         }
     }
+    
+    
 }

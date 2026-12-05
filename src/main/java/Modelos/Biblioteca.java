@@ -53,4 +53,5 @@ public class Biblioteca implements Serializable {
     public Lista<Prestamo> getListaPrestamos() {
         return listaPrestamos;
     }
+    
 }

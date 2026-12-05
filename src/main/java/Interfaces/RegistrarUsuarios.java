@@ -20,16 +20,12 @@ public class RegistrarUsuarios extends javax.swing.JDialog {
     /**
      * Creates new form RegistrarUsuarios
      */
-    public RegistrarUsuarios(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
-    }
     
     public RegistrarUsuarios(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
-    super(parent, modal);
-     this.biblioteca = biblioteca;
-    initComponents();
-}
+        super(parent, modal);
+         this.biblioteca = biblioteca;
+        initComponents();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

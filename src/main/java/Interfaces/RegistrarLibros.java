@@ -17,16 +17,12 @@ public class RegistrarLibros extends javax.swing.JDialog {
     /**
      * Creates new form RegistrarLibros
      */
-    public RegistrarLibros(java.awt.Frame parent, boolean modal) {
+    
+    public RegistrarLibros(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
         super(parent, modal);
+        this.biblioteca = biblioteca;
         initComponents();
     }
-    
-      public RegistrarLibros(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
-    super(parent, modal);
-    this.biblioteca = biblioteca;
-    initComponents();
-}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -206,7 +202,6 @@ public class RegistrarLibros extends javax.swing.JDialog {
         biblioteca.getListaRecursos().ingresarElemento(libro);
         biblioteca.guardar();
         
-        JOptionPane.showMessageDialog(this,"Libro guardado con exito.");
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 

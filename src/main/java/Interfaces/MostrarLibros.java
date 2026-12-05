@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package Interfaces;
+import Estructuras.Nodo;
 import Modelos.Biblioteca;
+import Modelos.Libro;
 
 /**
  *
@@ -16,16 +18,44 @@ public class MostrarLibros extends javax.swing.JDialog {
     /**
      * Creates new form MostrarLibros
      */
-    public MostrarLibros(java.awt.Frame parent, boolean modal) {
+    public MostrarLibros(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
         super(parent, modal);
+         this.biblioteca = biblioteca;
         initComponents();
+        cargarTabla();
     }
     
-        public MostrarLibros(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
-    super(parent, modal);
-     this.biblioteca = biblioteca;
-    initComponents();
-}
+    private void cargarTabla() {
+        javax.swing.table.DefaultTableModel modelo = new javax.swing.table.DefaultTableModel();
+
+        modelo.addColumn("Número de páginas");
+        modelo.addColumn("Editorial");
+        modelo.addColumn("Código");
+        modelo.addColumn("Título");
+        modelo.addColumn("Autor");
+
+        Nodo actual = biblioteca.getListaRecursos().getRaiz();
+
+        while (actual != null) {
+            if (actual.getDato() instanceof Libro) {
+                Libro l = (Libro) actual.getDato();
+
+                Object[] fila = {
+                    l.getNumPaginas(),
+                    l.getEditorial(),
+                    l.getCodigo(),
+                    l.getTitulo(),
+                    l.getAutor()
+                };
+
+                modelo.addRow(fila);
+            }
+
+            actual = actual.getSiguiente();
+        }
+
+        jTable1.setModel(modelo);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -96,40 +126,7 @@ public class MostrarLibros extends javax.swing.JDialog {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                MostrarLibros dialog = new MostrarLibros(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
-    }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JScrollPane jScrollPane1;
