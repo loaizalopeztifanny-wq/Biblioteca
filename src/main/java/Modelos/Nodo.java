@@ -8,30 +8,19 @@ package Modelos;
  *
  * @author User
  */
-public class Nodo {
-    private Usuario usuario ;
-    private Nodo siguiente;
+import java.io.Serializable;
 
-    public Nodo(Usuario usuario, Nodo siguiente) {
-        this.usuario = usuario;
+public class Nodo<T> implements Serializable {
+    private T dato;
+    private Nodo<T> siguiente;
+
+    public Nodo(T dato, Nodo<T> siguiente) {
+        this.dato = dato;
         this.siguiente = siguiente;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
-    }
-
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
-    
-    public Nodo getSiguiente() {
-        return siguiente;
-    }
-
-    public void setSiguiente(Nodo siguiente) {
-        this.siguiente = siguiente;
-    }
-    
-    
+    public T getDato() { return dato; }
+    public void setDato(T dato) { this.dato = dato; }
+    public Nodo<T> getSiguiente() { return siguiente; }
+    public void setSiguiente(Nodo<T> siguiente) { this.siguiente = siguiente; }
 }

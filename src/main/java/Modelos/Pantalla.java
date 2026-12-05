@@ -12,11 +12,13 @@ public class Pantalla extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Pantalla.class.getName());
 
+    private Biblioteca biblioteca;
     /**
      * Creates new form Pantalla
      */
     public Pantalla() {
         initComponents();
+        this.biblioteca = new Biblioteca();
     }
 
     /**
@@ -150,7 +152,7 @@ public class Pantalla extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         this.setVisible(false);
 
-        GestionRecursos ventana = new GestionRecursos(this, true);
+        GestionRecursos ventana = new GestionRecursos(this, true, biblioteca);
 
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);// TODO add your handling code here:
@@ -159,7 +161,7 @@ public class Pantalla extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
        this.setVisible(false);
 
-        GestionUsuarios ventana = new GestionUsuarios(this, true);
+        GestionUsuarios ventana = new GestionUsuarios(this, true, biblioteca);
 
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);

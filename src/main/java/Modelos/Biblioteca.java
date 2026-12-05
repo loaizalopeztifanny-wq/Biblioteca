@@ -13,35 +13,12 @@ public class Biblioteca {
     private String direccion;
     private Lista listaUsuarios;
 
-    public Biblioteca(String nombre, String direccion) {
-        this.nombre = nombre;
-        this.direccion = direccion;
+    public Biblioteca() {
         this.listaUsuarios = new Lista();
     }
     
-    public Lista getListaUsuarios() {
+    public Lista<Usuario> getListaUsuarios() {
         return listaUsuarios;
     }
-
-    public void setListaUsuarios(Lista listaUsuarios) {
-        this.listaUsuarios = listaUsuarios;
-    }
-    
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
-    
     
 }

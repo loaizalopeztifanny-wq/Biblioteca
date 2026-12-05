@@ -8,41 +8,42 @@ package Modelos;
  *
  * @author User
  */
-public class Lista{
-    private Nodo raiz;
-    private Nodo temporal;
+import java.io.Serializable;
+
+public class Lista<T> implements Serializable {
+    private Nodo<T> raiz;
+    private Nodo<T> temporal;
 
     public Lista() {
         raiz = null;
         temporal = null;
     }
-    
-    public Nodo getRaiz() {
+
+    public Nodo<T> getRaiz() {
         return raiz;
     }
 
-    public void setRaiz(Nodo raiz) {
+    public void setRaiz(Nodo<T> raiz) {
         this.raiz = raiz;
     }
 
-    public Nodo getTemporal() {
+    public Nodo<T> getTemporal() {
         return temporal;
     }
 
-    public void setTemporal(Nodo temporal) {
+    public void setTemporal(Nodo<T> temporal) {
         this.temporal = temporal;
     }
-    
-    public void IngresarElemento(Usuario usuario){
-        if (raiz == null){
-            raiz = new Nodo (usuario,null);
-        }else {
-           temporal = raiz ;
-           while (temporal.getSiguiente()!= null){
-               temporal = temporal.getSiguiente();
-           } 
+
+    public void ingresarElemento(T dato) {
+        if (raiz == null) {
+            raiz = new Nodo<>(dato, null);
+        } else {
+            temporal = raiz;
+            while (temporal.getSiguiente() != null) {
+                temporal = temporal.getSiguiente();
+            }
+            temporal.setSiguiente(new Nodo<>(dato, null)); // Ahora sí adentro del else
         }
-        
-        temporal.setSiguiente(new Nodo(usuario,null));
     }
 }
