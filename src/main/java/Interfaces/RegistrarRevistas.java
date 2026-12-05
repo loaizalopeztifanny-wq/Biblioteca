@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package Interfaces;
-
+import Modelos.Biblioteca;
+import javax.swing.JOptionPane;
+import Modelos.Revista;
 /**
  *
  * @author User
@@ -11,7 +13,7 @@ package Interfaces;
 public class RegistrarRevistas extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistrarRevistas.class.getName());
-
+    private Biblioteca biblioteca;
     /**
      * Creates new form RegistrarRevistas
      */
@@ -20,8 +22,9 @@ public class RegistrarRevistas extends javax.swing.JDialog {
         initComponents();
     }
     
-         public RegistrarRevistas(java.awt.Dialog parent, boolean modal) {
+         public RegistrarRevistas(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
     super(parent, modal);
+    this.biblioteca = biblioteca;
     initComponents();
 }
 
@@ -90,6 +93,7 @@ public class RegistrarRevistas extends javax.swing.JDialog {
         jButton1.setBackground(new java.awt.Color(255, 204, 255));
         jButton1.setFont(new java.awt.Font("Sans Serif Collection", 1, 14)); // NOI18N
         jButton1.setText("Registrar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setBackground(new java.awt.Color(255, 204, 255));
         jButton2.setFont(new java.awt.Font("Sans Serif Collection", 1, 14)); // NOI18N
@@ -174,6 +178,22 @@ public class RegistrarRevistas extends javax.swing.JDialog {
        gestion.dispose();
        principal.setVisible(true);// TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String numPublicacion = jTextField1.getText();
+        String volumen = jTextField2.getText();
+        String codigo = jTextField3.getText();
+        String titulo = jTextField4.getText();
+        String autor = jTextField5.getText();
+        
+        Revista revista = new Revista (numPublicacion,volumen,codigo,titulo,autor);
+        
+        biblioteca.getListaRecursos().ingresarElemento(revista);
+        biblioteca.guardar();
+        
+        JOptionPane.showMessageDialog(this,"Revista guardada con exito");
+// TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

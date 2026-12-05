@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package Interfaces;
-
+import Modelos.Biblioteca;
+import javax.swing.JOptionPane;
+import Modelos.Libro;
 /**
  *
  * @author User
@@ -11,7 +13,7 @@ package Interfaces;
 public class RegistrarLibros extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistrarLibros.class.getName());
-
+    private Biblioteca biblioteca;
     /**
      * Creates new form RegistrarLibros
      */
@@ -20,8 +22,9 @@ public class RegistrarLibros extends javax.swing.JDialog {
         initComponents();
     }
     
-      public RegistrarLibros(java.awt.Dialog parent, boolean modal) {
+      public RegistrarLibros(java.awt.Dialog parent, boolean modal,Biblioteca biblioteca) {
     super(parent, modal);
+    this.biblioteca = biblioteca;
     initComponents();
 }
 
@@ -102,6 +105,7 @@ public class RegistrarLibros extends javax.swing.JDialog {
         jButton1.setBackground(new java.awt.Color(255, 204, 255));
         jButton1.setFont(new java.awt.Font("Sans Serif Collection", 1, 14)); // NOI18N
         jButton1.setText("Registrar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setBackground(new java.awt.Color(255, 204, 255));
         jButton2.setFont(new java.awt.Font("Sans Serif Collection", 1, 14)); // NOI18N
@@ -189,6 +193,22 @@ public class RegistrarLibros extends javax.swing.JDialog {
        gestion.dispose();
        principal.setVisible(true);// TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String numPaginas = jTextField1.getText();
+        String editorial = jTextField2.getText();
+        String codigo = jTextField3.getText();
+        String titulo = jTextField4.getText();
+        String autor = jTextField5.getText();
+        
+        Libro libro = new Libro (numPaginas , editorial , codigo , titulo , autor);
+        
+        biblioteca.getListaRecursos().ingresarElemento(libro);
+        biblioteca.guardar();
+        
+        JOptionPane.showMessageDialog(this,"Libro guardado con exito.");
+// TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

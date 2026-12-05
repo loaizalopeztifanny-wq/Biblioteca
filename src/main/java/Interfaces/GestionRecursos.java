@@ -135,14 +135,14 @@ public class GestionRecursos extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        RegistrarLibros ventana = new RegistrarLibros(this, true);
+        RegistrarLibros ventana = new RegistrarLibros(this, true,biblioteca);
 
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);// TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        RegistrarRevistas ventana = new RegistrarRevistas(this, true);
+        RegistrarRevistas ventana = new RegistrarRevistas(this, true,biblioteca);
 
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);// TODO add your handling code here:

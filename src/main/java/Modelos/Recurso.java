@@ -9,24 +9,24 @@ package Modelos;
  * @author User
  */
 public abstract class Recurso{
-    private int codigo;
+    private String codigo;
     private String titulo;
     private String autor;
 
-    public Recurso(int codigo, String titulo, String autor) {
+    public Recurso(String codigo, String titulo, String autor) {
         this.codigo = codigo;
         this.titulo = titulo;
         this.autor = autor;
     }
 
-    public int getCodigo() {
+    public String getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(int codigo) {
+    public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
-
+    
     public String getTitulo() {
         return titulo;
     }

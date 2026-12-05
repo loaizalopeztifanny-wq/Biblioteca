@@ -10,15 +10,15 @@ import Modelos.Biblioteca;
  *
  * @author User
  */
-public class Pantalla extends javax.swing.JFrame {
+public class PantallaPrincipal extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Pantalla.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PantallaPrincipal.class.getName());
 
     private Biblioteca biblioteca;
     /**
      * Creates new form Pantalla
      */
-    public Pantalla() {
+    public PantallaPrincipal() {
         initComponents();
         GestorArchivo<Biblioteca> gestor = new GestorArchivo<>("biblioteca.dat");
         this.biblioteca = gestor.cargar();
@@ -209,7 +209,7 @@ public class Pantalla extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Pantalla().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PantallaPrincipal().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
