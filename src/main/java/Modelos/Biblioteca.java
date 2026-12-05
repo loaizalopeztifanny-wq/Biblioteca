@@ -4,7 +4,11 @@
  */
 package Modelos;
 
+<<<<<<< HEAD
 import java.io.Serializable;
+=======
+import Estructuras.Lista;
+>>>>>>> 309ed4c235d109b439cefc77c957f0b016da9c74
 
 /**
  *
@@ -23,6 +27,7 @@ public class Biblioteca implements Serializable{
         this.listaPrestamos = new Lista();
     }
     
+<<<<<<< HEAD
     public void guardar() {
         GestorArchivo<Biblioteca> gestor = new GestorArchivo<>("biblioteca.dat");
         gestor.guardar(this);
@@ -41,6 +46,9 @@ public class Biblioteca implements Serializable{
     }
 
     public Lista getListaUsuarios() {
+=======
+    public Lista <Usuario> getListaUsuarios() {
+>>>>>>> 309ed4c235d109b439cefc77c957f0b016da9c74
         return listaUsuarios;
     }
 

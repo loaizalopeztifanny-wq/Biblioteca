@@ -2,8 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-package Modelos;
+package Interfaces;
 
+import Modelos.Biblioteca;
+import Modelos.Usuario;
 import javax.swing.JOptionPane;
 
 /**
