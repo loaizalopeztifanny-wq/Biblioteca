@@ -25,7 +25,7 @@ public class Prestamo implements Serializable{
         this.recurso = recurso;
     }
 
-    public Prestamo(String codigoPrestamo, String codigoUsuario, String fechaPrestamo, String fechaDevolucion) {
+    public Prestamo(String codigoPrestamo, String codigoUsuario, String fechaPrestamo, String fechaDevolucion){
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
