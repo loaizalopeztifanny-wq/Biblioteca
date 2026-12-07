@@ -8,6 +8,7 @@ import Modelos.Libro;
 import Modelos.Revista;
 import Estructuras.Nodo;
 import Modelos.Biblioteca;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 /**
  *
@@ -32,6 +33,9 @@ public class BusquedaRecursos extends javax.swing.JDialog {
     String tipoBusqueda = jComboBox1.getSelectedItem().toString();
     String dato = jTextField1.getText().trim();
 
+    if(dato.isEmpty() ){
+            JOptionPane.showMessageDialog(this,"Complete todos los campos");    
+    }
     DefaultTableModel modelo = (DefaultTableModel) jTable2.getModel();
 
     modelo.setRowCount(0);

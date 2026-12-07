@@ -184,18 +184,26 @@ public class RegistrarUsuarios extends javax.swing.JDialog {
         String correo = jTextField4.getText();
         String telefono = jTextField5.getText();
         
-        Usuario usuario = new Usuario(codigoUsuario,cedula,nombre,correo,telefono);
         
-        biblioteca.getListaUsuarios().ingresarElemento(usuario);
+        if(codigoUsuario.isEmpty()|| cedula.isEmpty()|| nombre.isEmpty() || correo.isEmpty() || telefono.isEmpty()){
+            JOptionPane.showMessageDialog(this,"Complete todos los campos");
+        } else {
+            Usuario usuario = new Usuario(codigoUsuario,cedula,nombre,correo,telefono);
         
-        biblioteca.guardar();
+            biblioteca.getListaUsuarios().ingresarElemento(usuario);
+            biblioteca.guardar();
+            JOptionPane.showMessageDialog(this,"Revista guardada con exito");
+            
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextField3.setText("");
+            jTextField4.setText("");
+            jTextField5.setText("");
+            
+           JOptionPane.showMessageDialog(this, "Usuario guardado con éxito.");
+
+        }
         
-        jTextField1.setText("");
-        jTextField3.setText("");
-        jTextField4.setText("");
-        jTextField5.setText("");
-        
-        JOptionPane.showMessageDialog(this, "Usuario guardado con éxito.");
       // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 

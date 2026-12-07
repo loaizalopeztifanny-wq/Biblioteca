@@ -192,110 +192,128 @@ public class RegistrarPrestamos extends javax.swing.JDialog {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         
-    String codigoPrestamo = jTextField1.getText();
-    String codigoUsuario = jTextField2.getText();
-    String fechaPrestamo = jTextField3.getText();
+        String codigoPrestamo = jTextField1.getText().trim();
+            String codigoUsuario = jTextField2.getText().trim();
+            String fechaPrestamo = jTextField3.getText().trim();
 
-    // Buscar usuario
-    Usuario usuario = null;
+            // Validar campos
+            if (codigoPrestamo.isEmpty() || codigoUsuario.isEmpty() || fechaPrestamo.isEmpty() || jComboBox1.getSelectedIndex() == 0) {
 
-    Nodo<Usuario> temporalUsuario =
-            biblioteca.getListaUsuarios().getRaiz();
-
-    while (temporalUsuario != null) {
-
-        if (temporalUsuario.getDato().getCodigoUsuario().equals(codigoUsuario)) {
-            usuario = temporalUsuario.getDato();
-            break;
-        }
-
-        temporalUsuario = temporalUsuario.getSiguiente();
-    }
-
-    if (usuario == null) {
-        JOptionPane.showMessageDialog(this, "Usuario no encontrado");
-        return;
-    }
-
-    // Buscar libro
-    String titulo = (String) jComboBox1.getSelectedItem();
-
-    Libro libro = null;
-
-    Nodo<Recurso> temporalRecurso =
-            biblioteca.getListaRecursos().getRaiz();
-
-    while (temporalRecurso != null) {
-
-        Recurso recurso = temporalRecurso.getDato();
-
-        if (recurso instanceof Libro) {
-
-            Libro libroTemporal = (Libro) recurso;
-
-            if (libroTemporal.getTitulo().equals(titulo)
-                    && libroTemporal.isDisponible()) {
-
-                libro = libroTemporal;
-                break;
+                JOptionPane.showMessageDialog(this, "Complete todos los campos");
+                return;
             }
-        }
 
-        temporalRecurso = temporalRecurso.getSiguiente();
-    }
+            // Verificar que el codigo del prestamo no exista
+            Nodo<Prestamo> temporalPrestamo =
+                    biblioteca.getListaPrestamos().getRaiz();
 
-    if (libro == null) {
-        JOptionPane.showMessageDialog(this, "Libro no disponible");
-        return;
-    }
+            while (temporalPrestamo != null) {
 
-    // Crear prestamo
-    Prestamo prestamo = new Prestamo(
-            codigoPrestamo,
-            fechaPrestamo,
-            null,
-            true,
-            usuario,
-            libro
-    );
+                if (temporalPrestamo.getDato().getCodigoPrestamo()
+                        .equalsIgnoreCase(codigoPrestamo)) {
 
-    biblioteca.getListaPrestamos().ingresarElemento(prestamo);
+                    JOptionPane.showMessageDialog(this, "El codigo del prestamo ya existe");
+                    return;
+                }
 
-    libro.setDisponible(false);
+                temporalPrestamo = temporalPrestamo.getSiguiente();
+            }
 
-    biblioteca.guardar();
+            // Buscar usuario
+            Usuario usuario = null;
 
-    JOptionPane.showMessageDialog(this, "Prestamo registrado con exito");
-    
-     
-        jTextField1.setText("");
-        jTextField2.setText("");
-        jTextField3.setText("");
-        jTextField4.setText("");
-        jComboBox1.setSelectedIndex(0);
-        
+            Nodo<Usuario> temporalUsuario =
+                    biblioteca.getListaUsuarios().getRaiz();
 
+            while (temporalUsuario != null) {
+
+                if (temporalUsuario.getDato().getCodigoUsuario()
+                        .equalsIgnoreCase(codigoUsuario)) {
+
+                    usuario = temporalUsuario.getDato();
+                    break;
+                }
+
+                temporalUsuario = temporalUsuario.getSiguiente();
+            }
+
+            if (usuario == null) {
+                JOptionPane.showMessageDialog(this, "Usuario no encontrado");
+                return;
+            }
+
+            // Buscar libro
+            String titulo = (String) jComboBox1.getSelectedItem();
+
+            Libro libro = null;
+
+            Nodo<Recurso> temporalRecurso =
+                    biblioteca.getListaRecursos().getRaiz();
+
+            while (temporalRecurso != null) {
+
+                Recurso recurso = temporalRecurso.getDato();
+
+                if (recurso instanceof Libro) {
+
+                    Libro libroTemporal = (Libro) recurso;
+
+                    if (libroTemporal.getTitulo().equals(titulo)
+                            && libroTemporal.isDisponible()) {
+
+                        libro = libroTemporal;
+                        break;
+                    }
+                }
+
+                temporalRecurso = temporalRecurso.getSiguiente();
+            }
+
+            if (libro == null) {
+                JOptionPane.showMessageDialog(this, "Libro no disponible");
+                return;
+            }
+
+            // Crear prestamo
+            Prestamo prestamo = new Prestamo(codigoPrestamo, fechaPrestamo, null,true,usuario,libro);
+
+            // Registrar prestamo
+            biblioteca.getListaPrestamos().ingresarElemento(prestamo);
+
+            // Cambiar disponibilidad del libro
+            libro.setDisponible(false);
+
+            biblioteca.guardar();
+
+            JOptionPane.showMessageDialog(this, "Prestamo registrado con exito");
+
+            // Limpiar campos
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextField3.setText("");
+            jTextField4.setText("");
+            jComboBox1.setSelectedIndex(0);
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
-private void cargarPrestamos() {
+    private void cargarPrestamos() {
 
-    Nodo<Recurso> temporal = biblioteca.getListaRecursos().getRaiz();
+        Nodo<Recurso> temporal = biblioteca.getListaRecursos().getRaiz();
 
-    while (temporal != null) {
-        Recurso recurso = temporal.getDato();
+        while (temporal != null) {
+            Recurso recurso = temporal.getDato();
 
-        if (recurso instanceof Libro) {
-            Libro libro = (Libro) recurso;
+            if (recurso instanceof Libro) {
+                Libro libro = (Libro) recurso;
 
-            if (libro.isDisponible()) {
-                jComboBox1.addItem(libro.getTitulo());
+                if (libro.isDisponible()) {
+                    jComboBox1.addItem(libro.getTitulo());
+                }
             }
-        }
 
-        temporal = temporal.getSiguiente();
+            temporal = temporal.getSiguiente();
+        }
     }
-}
     /**
      * @param args the command line arguments
      */

@@ -7,6 +7,7 @@ package Interfaces;
 import Estructuras.Nodo;
 import Modelos.Biblioteca;
 import Modelos.Prestamo;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -217,19 +218,16 @@ public class RegistrarDevolucion extends javax.swing.JDialog {
             prestamo.getRecurso().setDisponible(true);
 
             biblioteca.guardar();
+            JOptionPane.showMessageDialog(this, "Devolucion registrada con exito");
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextField3.setText("");
+            jComboBox1.setSelectedIndex(0);
 
             break;
         }
 
         temporal = temporal.getSiguiente();
-        
-        
-        
-        jTextField1.setText("");
-        jTextField2.setText("");
-        jTextField3.setText("");
-        jComboBox1.setSelectedIndex(0);
-        
     }// TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 

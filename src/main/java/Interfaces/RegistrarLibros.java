@@ -197,18 +197,22 @@ public class RegistrarLibros extends javax.swing.JDialog {
         String titulo = jTextField4.getText();
         String autor = jTextField5.getText();
         
-        Libro libro = new Libro (numPaginas , editorial , codigo , titulo , autor);
+        if(numPaginas.isEmpty()|| editorial.isEmpty()|| codigo.isEmpty() || titulo.isEmpty() || autor.isEmpty()){
+            JOptionPane.showMessageDialog(this,"Complete todos los campos");
+        } else {
+            Libro libro = new Libro (numPaginas , editorial , codigo , titulo , autor);
         
-        biblioteca.getListaRecursos().ingresarElemento(libro);
-        biblioteca.guardar();
-        JOptionPane.showMessageDialog(this, "Libro registrado con exito");
+            biblioteca.getListaRecursos().ingresarElemento(libro);
+            biblioteca.guardar();
+            JOptionPane.showMessageDialog(this, "Libro registrado con exito");
+            
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextField3.setText("");
+            jTextField4.setText("");
+            jTextField5.setText("");
+        }
         
-         
-        jTextField1.setText("");
-        jTextField2.setText("");
-        jTextField3.setText("");
-        jTextField4.setText("");
-        jTextField5.setText("");
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
